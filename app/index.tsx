@@ -5,11 +5,81 @@ import { Grid, Row } from "react-native-easy-grid";
 export default function Home() {
   const [contador, setContador] = useState(0);
 
-  function adicionarValor(valor: any) {
-    setContador(contador + valor);
+  const [value1, setValue1] = useState("");
+  const [operator, setOperator] = useState("");
+  const [value2, setValue2] = useState("");
+
+  let buttonsExtra = [
+    {
+      col4: (
+        <TouchableOpacity
+          style={styles.button}
+          onPress={() => operationUse("+")}
+        >
+          <Text>+</Text>
+        </TouchableOpacity>
+      ),
+      col5: (
+        <TouchableOpacity
+          style={styles.button}
+          onPress={() => operationUse("-")}
+        >
+          <Text>-</Text>
+        </TouchableOpacity>
+      ),
+    },
+    {
+      col4: (
+        <TouchableOpacity style={styles.button}>
+          <Text>*</Text>
+        </TouchableOpacity>
+      ),
+      col5: (
+        <TouchableOpacity style={styles.button}>
+          <Text>/</Text>
+        </TouchableOpacity>
+      ),
+    },
+    {
+      col4: (
+        <TouchableOpacity style={styles.button}>
+          <Text>0</Text>
+        </TouchableOpacity>
+      ),
+      col5: (
+        <TouchableOpacity style={styles.button}>
+          <Text>√</Text>
+        </TouchableOpacity>
+      ),
+    },
+  ];
+
+  function operationUse(value: string) {
+    switch (value) {
+      case "+":
+      case "-":
+        if (operator == "") {
+          setOperator(value);
+          break;
+        }
+
+        break;
+    }
   }
 
-  function addExtraButton(numberA: number, numberB: number) {}
+  function realizarOperacao() {
+    switch (operator) {
+      case "+":
+        return Number(value1) + Number(value2);
+      case "-":
+        return Number(value1) - Number(value2);
+    }
+  }
+
+  function adicionarValor(valor: any) {
+    if (operator == "") setValue1((prev) => prev + valor.toString());
+    else setValue2((prev) => prev + valor.toString());
+  }
 
   function renderMatrizButton() {
     let matrix: React.ReactNode[][] = [];
@@ -29,6 +99,8 @@ export default function Home() {
         );
 
         if (j < 3) row.push(button);
+        if (j == 3) row.push(buttonsExtra[i].col4);
+        if (j == 4) row.push(buttonsExtra[i].col5);
         //TODO: Adicionar os botões de operção de forma dinamica
       }
       matrix.push(row);
@@ -53,7 +125,9 @@ export default function Home() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.contadorScreen}>Contador {contador}</Text>
+      <Text style={styles.contadorScreen}>
+        Contador {value1} {operator} {value2}
+      </Text>
 
       <View style={styles.keyboardLine}>{renderMatrizButton()}</View>
     </View>
